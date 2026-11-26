@@ -15,6 +15,10 @@ FORECAST = (
 
 
 def main() -> None:
+    # Validation gate: the entry must stay a single line within the
+    # competition's 1-120 character limit before it is written out.
+    if not 1 <= len(FORECAST) <= 120 or "\n" in FORECAST:
+        raise ValueError(f"entry must be 1-120 chars, one line; got {len(FORECAST)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(FORECAST)
